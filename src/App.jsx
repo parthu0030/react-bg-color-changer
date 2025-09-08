@@ -1,100 +1,68 @@
 import { useState } from "react";
 import "./App.css";
 
-const COLORS = [
-  { name: "Red", code: "#ff2222" },
-  { name: "Green", code: "#22c55e" },
-  { name: "Blue", code: "#3b82f6" },
-  { name: "Yellow", code: "#facc15" },
-  { name: "Pink", code: "#ec4899" },
-  { name: "Purple", code: "#a21caf" },
-  { name: "Teal", code: "#14b8a6" }
-];
-
 function App() {
-  const [color, setColor] = useState(COLORS[0]);
+  const [color, setColor] = useState("grey");
 
   return (
-    <div className="bg-root" style={{ backgroundColor: color.code }}>
-      <div className="current-color">
-        <span>
-          Current Color: <span style={{ color: color.code }}>{color.name}</span>
-        </span>
-      </div>
-      <div className="color-buttons">
-        {COLORS.map((c) => (
+    <>
+      <div
+        className="w-full h-screen duration-500 ease-in-out transition-colors flex flex-col items-center justify-center"
+        style={{ backgroundColor: color }}
+      >
+        {/* Current Color Text */}
+        <h1
+          className="mb-8 text-3xl font-bold px-6 py-3 rounded-xl shadow-2xl backdrop-blur-md transition-all duration-500"
+          style={{
+            backgroundColor: "rgba(255,255,255,0.3)",
+            color: color === "yellow" || color === "pink" ? "black" : "white",
+            textShadow: `0 0 10px ${color}, 0 0 20px ${color}`
+          }}
+        >
+          Current Color: {color.toUpperCase()}
+        </h1>
+
+        {/* Color Buttons */}
+        <div className="flex flex-wrap justify-center gap-3 rounded-full bg-white px-3 py-2 text-white shadow-lg backdrop-blur-md bg-opacity-80">
           <button
-            key={c.name}
-            onClick={() => setColor(c)}
-            style={{ backgroundColor: c.code }}
-            className={`color-btn${c.name === color.name ? " selected" : ""}`}
-            aria-label={`Set background to ${c.name}`}
+            onClick={() => setColor("red")}
+            className="px-4 py-1 rounded-full shadow-lg outline-none text-white transition transform hover:scale-110 hover:shadow-2xl duration-300"
+            style={{ backgroundColor: "red" }}
           >
-            {c.name}
+            Red
           </button>
-        ))}
+          <button
+            onClick={() => setColor("green")}
+            className="px-4 py-1 rounded-full shadow-lg outline-none text-white transition transform hover:scale-110 hover:shadow-2xl duration-300"
+            style={{ backgroundColor: "green" }}
+          >
+            Green
+          </button>
+          <button
+            onClick={() => setColor("blue")}
+            className="px-4 py-1 rounded-full shadow-lg outline-none text-white transition transform hover:scale-110 hover:shadow-2xl duration-300"
+            style={{ backgroundColor: "blue" }}
+          >
+            Blue
+          </button>
+          <button
+            onClick={() => setColor("yellow")}
+            className="px-4 py-1 rounded-full shadow-lg outline-none text-black transition transform hover:scale-110 hover:shadow-2xl duration-300"
+            style={{ backgroundColor: "yellow" }}
+          >
+            Yellow
+          </button>
+          <button
+            onClick={() => setColor("pink")}
+            className="px-4 py-1 rounded-full shadow-lg outline-none text-black transition transform hover:scale-110 hover:shadow-2xl duration-300"
+            style={{ backgroundColor: "pink" }}
+          >
+            Pink
+          </button>
+        </div>
       </div>
-      <footer>Made with ❤️ | {new Date().getFullYear()}</footer>
-    </div>
+    </>
   );
 }
 
 export default App;
-
-// import { useState } from "react";
-
-// import "./App.css";
-
-// function App() {
-//   const [color, setColor] = useState("olive");
-//   return (
-//     <>
-//       <h1
-//         className="w-full h-screen duration-200"
-//         style={{ backgroundColor: color }}
-//       >
-//         <div className="fixed flex flex-wrap justify-center bottom-12 inset-x-0 px-2 ">
-//           <div className="flex flex-wrap justify-center gap-3 shadow-lg bg-white px-3 py-2 rounded-full text-white shadow-lg">
-//             <button
-//               onClick={() => setColor("red")}
-//               className="outline-none px-4 py-1 rounded-full text-white shadow-lg"
-//               style={{ backgroundColor: "red" }}
-//             >
-//               Red
-//             </button>
-//             <button
-//               onClick={() => setColor("Green")}
-//               className="outline-none px-4 py-1 rounded-full text-white shadow-lg"
-//               style={{ backgroundColor: "Green" }}
-//             >
-//               Green
-//             </button>
-//             <button
-//               onClick={() => setColor("Blue")}
-//               className="outline-none px-4 py-1 rounded-full text-white shadow-lg"
-//               style={{ backgroundColor: "Blue" }}
-//             >
-//               Blue
-//             </button>
-//             <button
-//               onClick={() => setColor("Yellow")}
-//               className="outline-none px-4 py-1 rounded-full text-white shadow-lg"
-//               style={{ backgroundColor: "Yellow" }}
-//             >
-//               Yellow
-//             </button>
-//             <button
-//               onClick={() => setColor("Pink")}
-//               className="outline-none px-4 py-1 rounded-full text-white shadow-lg"
-//               style={{ backgroundColor: "Pink" }}
-//             >
-//               Pink
-//             </button>
-//           </div>
-//         </div>
-//       </h1>
-//     </>
-//   );
-// }
-
-// export default App;
