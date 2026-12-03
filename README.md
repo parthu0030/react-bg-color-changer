@@ -1,17 +1,50 @@
-<<<<<<< HEAD
-# React + Vite
+# React Background Color Changer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React app that changes the page background when you click a colour button.
 
-Currently, two official plugins are available:
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+![Status](https://img.shields.io/badge/status-learning%20project-lightgrey?style=flat)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Overview
 
-## Expanding the ESLint configuration
+One of my first React projects, built to practise `useState` and event handling. Clicking a
+colour button updates state, and the background animates to the new colour with a CSS transition.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# react-bg-color-changer
-A simple React app that allows users to dynamically change the background color of the page. Built using React and styled with TailwindCSS. Great for learning state management and basic event handling in React.
->>>>>>> c6454b65402dd72d8e7d937e026b36b26491a24d
+## Features
+
+- Five colour buttons (red, green, blue, yellow, pink)
+- Smooth background transition
+- Heading shows the current colour and switches text colour for readability on light backgrounds
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| UI | React 19 (`useState`) |
+| Styling | Tailwind CSS 4 + inline styles |
+| Build | Vite 7, ESLint 9 |
+
+## Run locally
+
+Requires Node.js 20 or newer.
+
+```bash
+git clone https://github.com/parthu0030/react-bg-color-changer.git
+cd react-bg-color-changer
+npm install
+npm run dev        # starts Vite on http://localhost:5173
+```
+
+Other scripts: `npm run build` (production build to `dist/`), `npm run preview`, `npm run lint`.
+
+## What I learned
+
+- Managing a single piece of UI state with `useState`
+- Passing values from click handlers to state setters
+- Combining Tailwind utility classes with dynamic inline styles
+
+---
+
+Built by **Parth Panchal** · [GitHub](https://github.com/parthu0030) · [LinkedIn](https://www.linkedin.com/in/panchal-parth-5414b6320)
